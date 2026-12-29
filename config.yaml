@@ -1,0 +1,850 @@
+meta:
+  engine: 4.1.0
+  name: Ash Twin
+  version: 1.0
+  author: flatfootfox
+  url: https://github.com/imstubtw/ash-twin-keyboard
+units:
+  # Ergogen.xyz Visualizations
+  $default_width: u
+  $default_height: u
+  # Proxy Variable
+  kx: u
+  ky: u
+  # Padding Variables
+  pad: 12
+  px: kx+pad
+  py: ky+pad
+  # Spacing Variables for Modifier Row
+  modoffsetx: 1.75kx-0.25
+  modoffsety: -ky+0.2ky-2.5
+  # Mounting Holes
+  mount_outline: 0.8
+  mount_drill: 2.2
+  mount_space: 2.5
+  # USB Cutout
+  usb_x: 8
+  usb_y: 12.5
+points:
+  zones:
+    matrix:
+      # Center on KiCAD
+      anchor.shift: [50,-120] # Fix KiCad placement
+      rotate: 0
+      key:
+        spread: kx
+        padding: ky
+        autobind: 0
+        resist: true
+        width: kx
+        height: ky
+        origin: [-0.5kx, -0.5ky]
+      columns:
+        clusterouter:
+          key.column_net: col0
+          rows:
+            bottom:
+              key.led_prev: RGB31
+              key.led_next: RGB32
+            home.skip: true
+            top:
+              key.led_prev: RGB35
+              key.led_next: RGB36
+            num:
+              key.led_prev: RGB36
+              key.led_next: RGB37
+        clustermiddle:
+          key.column_net: col1
+          rows:
+            bottom:
+              key.led_prev: RGB30
+              key.led_next: RGB31
+            home:
+              key.led_prev: RGB32
+              key.led_next: RGB33
+            top:
+              key.led_prev: RGB34
+              key.led_next: RGB35
+            num:
+              key.led_prev: RGB37
+              key.led_next: RGB38
+        clusterinner:
+          key.column_net: col2
+          rows:
+            bottom:
+              key.led_prev: RGB29
+              key.led_next: RGB30
+            home.skip: true
+            top:
+              key.led_prev: RGB33
+              key.led_next: RGB34
+            num:
+              key.led_prev: RGB38
+              key.led_next: RGB_END
+        outer:
+          key:
+            spread: 1px+2.5
+            column_net: col3
+          rows:
+            bottom:
+              key.led_prev: RGB18
+              key.led_next: RGB19
+            home:
+              key.led_prev: RGB17
+              key.led_next: RGB18
+            top:
+              key.led_prev: RGB6
+              key.led_next: RGB7
+            num:
+              key.led_prev: RGB5
+              key.led_next: RGB6
+        pinky:
+          key:
+            stagger: 0.2ky
+            column_net: col4
+          rows:
+            bottom:
+              key.led_prev: RGB19
+              key.led_next: RGB20
+            home:
+              key.led_prev: RGB16
+              key.led_next: RGB17
+            top:
+              key.led_prev: RGB7
+              key.led_next: RGB8
+            num:
+              key.led_prev: RGB4
+              key.led_next: RGB5
+        ring:
+          key:
+            stagger: 0.2ky
+            column_net: col5
+          rows:
+            bottom:
+              key.led_prev: RGB20
+              key.led_next: RGB21
+            home:
+              key.led_prev: RGB15
+              key.led_next: RGB16
+            top:
+              key.led_prev: RGB8
+              key.led_next: RGB9
+            num:
+              key.led_prev: RGB3
+              key.led_next: RGB4
+        middle:
+          key:
+            stagger: 0.2ky
+            column_net: col6
+          rows:
+            bottom:
+              key.led_prev: RGB21
+              key.led_next: RGB22
+            home:
+              key.led_prev: RGB14
+              key.led_next: RGB15
+            top:
+              key.led_prev: RGB9
+              key.led_next: RGB10
+            num:
+              key.led_prev: RGB2
+              key.led_next: RGB3
+        index:
+          key:
+            stagger: -0.2ky
+            column_net: col7
+          rows:
+            bottom:
+              key.led_prev: RGB22
+              key.led_next: RGB23
+            home:
+              key.led_prev: RGB13
+              key.led_next: RGB14
+            top:
+              key.led_prev: RGB10
+              key.led_next: RGB11
+            num:
+              key.led_prev: RGB1
+              key.led_next: RGB2
+        inner:
+          key:
+            stagger: -2
+            column_net: col8
+          rows:
+            bottom:
+              key.led_prev: RGB23
+              key.led_next: RGB24
+            home:
+              key.led_prev: RGB12
+              key.led_next: RGB13
+            top:
+              key.led_prev: RGB11
+              key.led_next: RGB12
+            num:
+              key.led_prev: RGB_LED
+              key.led_next: RGB1
+      rows:
+        bottom:
+            row_net: row1
+        home:
+            row_net: row2
+        top:
+            row_net: row3
+        num:
+            row_net: row4
+    thumbs:
+      anchor:
+        ref: matrix_outer_bottom
+        shift: [modoffsetx, modoffsety]
+      key:
+        spread: kx
+        padding: ky
+        autobind: 0
+        resist: true
+        width: kx
+        height: ky
+        origin: [-0.5kx, -0.5ky]
+      columns:
+        ctrl:
+          key:
+            column_net: col3
+          rows.thumbs.key.led_prev: RGB28
+          rows.thumbs.key.led_next: RGB29
+        alt:
+          key:
+            stagger: 0.2ky
+            column_net: col4
+          rows.thumbs.key.led_prev: RGB27
+          rows.thumbs.key.led_next: RGB28
+        cmd:
+          key:
+            stagger: -0.2ky
+            column_net: col5
+          rows.thumbs.key.led_prev: RGB26
+          rows.thumbs.key.led_next: RGB27
+        layer:
+          key:
+            splay: -15
+            column_net: col6
+          rows.thumbs.key.led_prev: RGB25
+          rows.thumbs.key.led_next: RGB26
+        thumb:
+          key:
+            splay: -15
+            column_net: col7
+            width: 1.5kx
+            rotate: 90
+            shift: [0,0.25ky]
+          rows.thumbs.key.led_prev: RGB24
+          rows.thumbs.key.led_next: RGB25
+      rows:
+        thumbs:
+          row_net: row0
+outlines:
+  key_preview:
+    - what: rectangle
+      where: true
+      size: [kx-0.25, ky-0.25]
+    - what: rectangle
+      where: thumbs_thumb_thumbs
+      size: [1.5kx-0.25, ky-0.25]
+  keys:
+    - what: rectangle
+      where: true
+      size: [px, py]
+    - what: rectangle
+      where: thumbs_thumb_thumbs
+      size: [1.5px, py]
+  keys_num:
+    - what: rectangle
+      where: matrix_outer_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_pinky_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_ring_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_middle_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_index_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_inner_num
+      size: [px, py+4]
+  key_cutouts:
+    - what: rectangle
+      where: true
+      size: [kx+0.25, ky+0.25]
+    - what: rectangle
+      where: thumbs_layer_thumbs
+      size: [kx+0.25, ky+0.25]
+      fillet: 0.5
+    - what: rectangle
+      where: thumbs_thumb_thumbs
+      size: [1.5kx+0.25, 1ky+0.25]
+      fillet: 0.5
+  main:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_outer_num
+          shift: [0.5kx-(pad/2),0.5py]
+        - ref: matrix_pinky_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_pinky_num
+          shift: [0.5kx-(pad/2),0.5py]
+        - ref: matrix_ring_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_ring_num
+          shift: [0.5kx-(pad/2),0.5py]
+        - ref: matrix_middle_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_middle_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_index_num
+          shift: [-0.5kx+(pad/2),0.5py]
+        - ref: matrix_index_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_inner_num
+          shift: [-0.5kx+(pad/2),0.5py-(0.2ky/2)]
+        - ref: matrix_inner_num
+          shift: [0.5px,0.5py-(0.2ky/2)]
+        - ref: matrix_inner_bottom
+          shift: [0.5px,-0.5py]
+        - ref: matrix_outer_bottom
+          shift: [-0.5px,-0.5py]
+  cluster:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_clusterouter_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_clusterinner_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_clusterinner_bottom
+          shift: [0.5px,-0.5py]
+        - ref: matrix_clusterouter_bottom
+          shift: [-0.5px,-0.5py]
+  bottom_left_corner:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer_bottom
+          shift: [-0.5px,0.5py]
+        - ref: matrix_outer_bottom
+          shift: [1px,0.5py]
+        - ref: matrix_outer_bottom
+          shift: [1px,-0.5py]
+        - ref: matrix_outer_bottom
+          shift: [-0.5px,-0.5py]
+  thumb_flat:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: thumbs_ctrl_thumbs
+          shift: [-0.5px, 0.5py]
+        - ref: thumbs_cmd_thumbs
+          shift: [0.5px, 0.5py]
+        - ref: thumbs_cmd_thumbs
+          shift: [0.5px, -0.5py]
+        - ref: thumbs_cmd_thumbs
+          shift: [-0.5px, -0.5py]
+        - ref: thumbs_alt_thumbs
+          shift: [0.5kx-(pad/2), -0.5py]
+        - ref: thumbs_alt_thumbs
+          shift: [-0.5kx+(pad/2), -0.5py]
+        - ref: thumbs_ctrl_thumbs
+          shift: [0.5px, -0.5py]
+        - ref: thumbs_ctrl_thumbs
+          shift: [-0.5px, -0.5py]
+  arcing:
+    - what: path
+      segments:
+        - type: line
+          points:
+          - ref: thumbs_thumb_thumbs
+            shift: [0.75kx+(pad/2),-0.5py]
+          - ref: thumbs_thumb_thumbs
+            shift: [0.75kx+(pad/2),0.5py]
+          - ref: thumbs_cmd_thumbs
+            shift: [0.5kx,0.5py]
+          - ref: thumbs_cmd_thumbs
+            shift: [0.5kx,-0.5py]
+        - type: arc
+          points:
+            - ref: thumbs_layer_thumbs
+              shift: [0.5px,-0.5py-0.5]
+            - ref: thumbs_thumb_thumbs
+              shift: [-0.75kx-(pad/2),-0.5py]
+  mcu:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_inner_num
+          shift: [0.5px,0.5py-(0.2ky/2)]
+        - ref: matrix_inner_num
+          shift: [0.5px+1kx+0.5,0.5py-(0.2ky/2)]
+        - ref: matrix_inner_num
+          shift: [0.5px+1kx+0.5,0.5py-(0.2ky/2)-4.75ky]
+        - ref: thumbs_thumb_thumbs
+          shift: [-0.35kx,0.5py]
+        - ref: matrix_inner_bottom
+          shift: [0.5px,-0.5py]
+  mcu_cutout:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_inner_num
+          shift: [1kx+0.5-6.25, 1.5+13-1]
+        - ref: matrix_inner_num
+          shift: [1kx+0.5+6.25, 1.5+13-1]
+        - ref: matrix_inner_num
+          shift: [1kx+0.5+6.25, 1.5-9]
+        - ref: matrix_inner_num
+          shift: [1kx+0.5-6.25, 1.5-9]
+  mouse:
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_num
+        shift: [0.5px-1, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_num
+        shift: [0.5px+3.5, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_num
+        shift: [0.5px+1.25, 0ky]
+      size: [2.5, 1.3*5]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_bottom
+        shift: [0.5px-1, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_bottom
+        shift: [0.5px+3.5, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_bottom
+        shift: [0.5px+1.25, 0ky]
+      size: [2.5, 1.3*5]
+      fillet: 1.1
+  board:
+    - operation: add
+      name: main
+    - operation: add
+      name: cluster
+    - operation: add
+      name: bottom_left_corner
+    - operation: add
+      name: thumb_flat
+    - operation: add
+      name: arcing
+    - operation: add
+      name: mcu
+    - operation: subtract
+      name: mcu_cutout
+    - operation: add
+      name: mouse
+      fillet: 1.5
+  encoder_cutout:
+    - what: circle
+      where: matrix_inner_home
+      adjust.shift: [1kx+(pad/4)+0.3125, 0.5ky]
+      radius: 10.25
+  lid:
+    - operation: add
+      name: board
+    - operation: add
+      name: mcu_cutout
+    - operation: subtract
+      name: key_cutouts
+    - operation: subtract
+      name: encoder_cutout
+  preview:
+    - operation: add
+      name: board
+    - operation: subtract
+      name: key_preview
+pcbs:
+  lid:
+    outlines:
+      main:
+        outline:
+          lid
+    template: kicad8 # Include KiCAD 8 template to use Ceoloide footprints.
+    footprints:
+      # Mounting Holes
+      mount_bottom_left:
+        what: mounting_hole_plated
+        where: matrix_outer_bottom
+        adjust.shift: [-0.5kx-mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_top_left:
+        what: mounting_hole_plated
+        where: matrix_outer_num
+        adjust.shift: [-0.5kx-mount_space, 0.5ky+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_mod_left:
+        what: mounting_hole_plated
+        where: thumbs_ctrl_thumbs
+        adjust.shift: [-0.5kx-mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_thumb_left:
+        what: mounting_hole_plated
+        where: thumbs_thumb_thumbs
+        adjust.shift: [-0.75kx-mount_space+0.5, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_thumb_right:
+        what: mounting_hole_plated
+        where: thumbs_thumb_thumbs
+        adjust.shift: [+0.75kx+mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_top_right:
+        what: mounting_hole_plated
+        where: matrix_inner_num
+        adjust.shift: [1.5kx+mount_space+0.5, 0.5ky-(0.2ky/2)+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_bottom_left:
+        what: mounting_hole_plated
+        where: matrix_clusterouter_bottom
+        adjust.shift: [-0.5kx-mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_bottom_right:
+        what: mounting_hole_plated
+        where: matrix_clusterinner_bottom
+        adjust.shift: [0.5kx+mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_top_left:
+        what: mounting_hole_plated
+        where: matrix_clusterouter_num
+        adjust.shift: [-0.5kx-mount_space, 0.5ky+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_top_right:
+        what: mounting_hole_plated
+        where: matrix_clusterinner_num
+        adjust.shift: [0.5kx+mount_space, 0.5ky+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mouse_cluster_top:
+        what: mousebites
+        where: matrix_clusterinner_num
+        adjust.shift: [0.5px, 0ky]
+      mouse_cluster_bottom:
+        what: mousebites
+        where: matrix_clusterinner_bottom
+        adjust.shift: [0.5px, 0ky]
+      mouse_outer_top:
+        what: mousebites
+        where: matrix_outer_num
+        adjust.shift: [-0.5px, 0ky]
+      mouse_outer_bottom:
+        what: mousebites
+        where: matrix_outer_bottom
+        adjust.shift: [-0.5px, 0ky]
+  ash-twin:
+    outlines:
+      main:
+        outline:
+          board
+    template: kicad8 # Include KiCAD 8 template to use Ceoloide footprints.
+    footprints:
+      # RP2040-Zero https://github.com/jyap808/pando58/blob/main/ergogen/footprints/rp2040zero.js
+      mcu:
+        what: rp2040zero
+        where: matrix_inner_num
+        adjust:
+          shift: [1kx+0.5, 1.5]
+          rotate: 0
+        params:
+          side: B
+          GP29: TX
+          GP28: RX
+          GP0: col0
+          GP1: col1
+          GP2: col2
+          GP3: col3
+          GP4: col4
+          GP5: col5
+          GP6: col6
+          GP7: col7
+          GP8: col8
+          GP9: row4
+          GP10: row3
+          GP11: row2
+          GP12: row1
+          GP13: row0
+          GP27: rotA
+          GP26: rotB
+          GP14: RGB_LED
+      # USB-C Ports
+      usb_front:
+        what: usbc
+        where: matrix_inner_bottom
+        adjust:
+          shift: [1px, 0ky]
+          rotate: 90
+        params:
+          side: F
+          A6: TXOUT
+          B6: TXOUT
+          A7: RXOUT
+          B7: RXOUT
+          A4: P5V
+          A9: P5V
+          B4: P5V
+          B9: P5V
+      usb_back:
+        what: usbc
+        where: matrix_inner_bottom
+        adjust:
+          shift: [1px, 0ky]
+          rotate: -90
+        params:
+          side: B
+          A6: TXOUT
+          B6: TXOUT
+          A7: RXOUT
+          B7: RXOUT
+          A4: P5V
+          A9: P5V
+          B4: P5V
+          B9: P5V
+      esd_front:
+        what: esd
+        where: matrix_inner_bottom
+        adjust:
+          shift: [0.5px+3, 0ky]
+          rotate: 0
+        params:
+          DPLUSIN: TX
+          DNEGIN: RX
+          DPLUSOUT: TXOUT
+          DNEGOUT: RXOUT
+          VBUS: P5V
+      esd_back:
+        what: esd
+        where: matrix_inner_bottom
+        adjust:
+          shift: [0.5px+3, 0ky]
+          rotate: 180
+        params:
+          side: B
+          DPLUSIN: TX
+          DNEGIN: RX
+          DPLUSOUT: TXOUT
+          DNEGOUT: RXOUT
+          VBUS: P5V
+      # Wedge Pads
+      pads:
+        what: pads
+        where: matrix_inner_bottom
+        adjust.shift: [1px-2.5, 0ky+0.75ky]
+        params:
+          A: P5V
+          B: GND
+          C: TX
+          D: RX
+      # Hotswap Choc v1 switches.
+      choc:
+        what: switch_choc_v1_v2
+        where: '-/thumbs_thumb_thumbs/'
+        adjust: # Choc v1 switches are symetrical and can be mounted rotated 0 or 180 degrees.
+          rotate: 180 # Rotating them 180 degrees will shine the LED window through the top half, matching most shine-through keycaps.
+        params:
+          reversible: true # Enable reversibility
+          hotswap: true # Hotswap sockets instead of through holes
+          include_keycap: true # Show keycap outline on non-fabbed Dwgs.User layer.
+          keycap_width: kx # Keycap Width
+          keycap_height: ky # Keycap Height
+          include_corner_marks: true # Dwgs.User markings for edge of Choc switch.
+          choc_v1_support: true
+          choc_v2_support: true 
+          from: "{{column_net}}" # Column net to Microcontroller. (Can be swapped with 'to' if needed.)
+          to: "{{colrow}}" # Interecting column-row net connecting to diode. (Can be swapped with 'from' if needed.)
+      # Hotswap Choc v1 switches.
+      choc_mods:
+        what: switch_choc_v1_v2
+        where: thumbs_thumb_thumbs
+        adjust: # Choc v1 switches are symetrical and can be mounted rotated 0 or 180 degrees.
+          rotate: 180 # Rotating them 180 degrees will shine the LED window through the top half, matching most shine-through keycaps.
+        params:
+          reversible: true # Enable reversibility
+          hotswap: true # Hotswap sockets instead of through holes
+          include_keycap: true # Show keycap outline on non-fabbed Dwgs.User layer.
+          keycap_width: kx*1.5 # Keycap Width
+          keycap_height: ky # Keycap Height
+          include_corner_marks: true # Dwgs.User markings for edge of Choc switch.
+          choc_v1_support: true
+          choc_v2_support: true 
+          from: "{{column_net}}" # Column net to Microcontroller. (Can be swapped with 'to' if needed.)
+          to: "{{colrow}}" # Interecting column-row net connecting to diode. (Can be swapped with 'from' if needed.)
+            # SMD Diodes
+      diode:
+        what: diode_tht_sod123
+        where: true
+        adjust:
+          shift: [-0.5kx+1.25-0.025, 5.5]
+          rotate: -90
+        params:
+          reversible: true # Includes SMD pads on both sides of the PCB.
+          include_traces_vias: true # Add helper vias.
+          from: "{{colrow}}" # Intersecting column-row net connecting to the switch. (Don't swap with 'to'.)
+          to: "{{row_net}}" #  Row net connecting to Microcontroller. (Don't swap with 'from'.)
+      # Diode Route Helper
+      row_route:
+        what: utility_router
+        where: true
+        params:
+          net: "{{row_net}}"
+          route: "b(-8.275,3.75)(-8.275,-2.65)"
+      #SK-6812 Mini-E RGB LEDs.
+      led:
+        what: led_sk6812mini-e
+        where: true
+        adjust:
+          shift: [0, 5]
+        params:
+          reversible: true
+          include_traces_vias: false
+          P1: P3V3
+          P2: "{{key.led_next}}" #DOUT
+          P4: "{{key.led_prev}}" #DIN
+      rotary:
+        what: rotary_encoder_ec11_ec12
+        where: matrix_inner_home
+        adjust:
+          shift: [1kx+(pad/4)+0.3125, 0.5ky]
+        params:
+          S1: col8
+          S2: rotdiode
+          A: rotA
+          B: GND
+          C: rotB
+      rotary_diode:
+        what: diode_tht_sod123
+        where: matrix_inner_home
+        adjust:
+          shift: [1kx+(pad/4)+0.3125, 0.5ky]
+          rotate: -90
+        params:
+          reversible: true # Includes SMD pads on both sides of the PCB.
+          include_traces_vias: true # Add helper vias.
+          from: rotdiode # Intersecting column-row net connecting to the switch. (Don't swap with 'to'.)
+          to: row0 #  Row net connecting to Microcontroller. (Don't swap with 'from'.)
+      # Mounting Holes
+      mount_bottom_left:
+        what: mounting_hole_plated
+        where: matrix_outer_bottom
+        adjust.shift: [-0.5kx-mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_top_left:
+        what: mounting_hole_plated
+        where: matrix_outer_num
+        adjust.shift: [-0.5kx-mount_space, 0.5ky+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_mod_left:
+        what: mounting_hole_plated
+        where: thumbs_ctrl_thumbs
+        adjust.shift: [-0.5kx-mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_thumb_left:
+        what: mounting_hole_plated
+        where: thumbs_thumb_thumbs
+        adjust.shift: [-0.75kx-mount_space+0.5, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_thumb_right:
+        what: mounting_hole_plated
+        where: thumbs_thumb_thumbs
+        adjust.shift: [+0.75kx+mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_top_right:
+        what: mounting_hole_plated
+        where: matrix_inner_num
+        adjust.shift: [1.5kx+mount_space+0.5, 0.5ky-(0.2ky/2)+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_bottom_left:
+        what: mounting_hole_plated
+        where: matrix_clusterouter_bottom
+        adjust.shift: [-0.5kx-mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_bottom_right:
+        what: mounting_hole_plated
+        where: matrix_clusterinner_bottom
+        adjust.shift: [0.5kx+mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_top_left:
+        what: mounting_hole_plated
+        where: matrix_clusterouter_num
+        adjust.shift: [-0.5kx-mount_space, 0.5ky+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_cluter_top_right:
+        what: mounting_hole_plated
+        where: matrix_clusterinner_num
+        adjust.shift: [0.5kx+mount_space, 0.5ky+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mouse_cluster_top:
+        what: mousebites
+        where: matrix_clusterinner_num
+        adjust.shift: [0.5px, 0ky]
+      mouse_cluster_bottom:
+        what: mousebites
+        where: matrix_clusterinner_bottom
+        adjust.shift: [0.5px, 0ky]
+      mouse_outer_top:
+        what: mousebites
+        where: matrix_outer_num
+        adjust.shift: [-0.5px, 0ky]
+      mouse_outer_bottom:
+        what: mousebites
+        where: matrix_outer_bottom
+        adjust.shift: [-0.5px, 0ky]

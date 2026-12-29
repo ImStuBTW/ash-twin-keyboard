@@ -1,0 +1,588 @@
+meta:
+  engine: 4.1.0
+  name: ash-twin-wedge
+  version: 1.0
+  author: flatfootfox
+  url: https://github.com/imstubtw/ash-twin
+units:
+  # Ergogen.xyz Visualizations
+  $default_width: u
+  $default_height: u
+  # Proxy Variable
+  kx: u
+  ky: u
+  # Padding Variables
+  pad: 12
+  hpad: pad/4
+  px: kx+pad
+  py: ky+pad
+  # Spacing Variables for Modifier Row
+  modoffsetx: 1.75kx-0.25
+  modoffsety: -ky+0.2ky-2.5
+  # Mounting Holes
+  mount_outline: 0.8
+  mount_drill: 2.2
+  mount_space: 2.5
+  # USB Cutout
+  usb_x: 8
+  usb_y: 12.5
+points:
+  zones:
+    matrix:
+      # Center on KiCAD
+      anchor:
+        shift: [50,-120] # Fix KiCad placement
+      rotate: -13
+      mirror: &mirror
+        ref: matrix_inner_bottom
+        shift: [0, -ky]
+        distance: 6kx
+      key:
+        spread: kx
+        padding: ky
+        autobind: 0
+        resist: true
+        width: kx
+        height: ky
+        origin: [-0.5kx, -0.5ky]
+      columns:
+        clusterouter:
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home.skip: true
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        clustermiddle:
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home:
+              key.led_prev: RGB
+              key.led_next: RGB
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        clusterinner:
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home.skip: true
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        outer:
+          key:
+            spread: 1px+2.5
+            column_net: col0
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home:
+              key.led_prev: RGB
+              key.led_next: RGB
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        pinky:
+          key:
+            stagger: 0.2ky
+            column_net: col1
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home:
+              key.led_prev: RGB
+              key.led_next: RGB
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        ring:
+          key:
+            stagger: 0.2ky
+            column_net: col2
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home:
+              key.led_prev: RGB
+              key.led_next: RGB
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        middle:
+          key:
+            stagger: 0.2ky
+            column_net: col3
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home:
+              key.led_prev: RGB
+              key.led_next: RGB
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        index:
+          key:
+            stagger: -0.2ky
+            column_net: col4
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home:
+              key.led_prev: RGB
+              key.led_next: RGB
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+        inner:
+          key:
+            stagger: -2
+            column_net: col5
+          rows:
+            bottom:
+              key.led_prev: RGB
+              key.led_next: RGB
+            home:
+              key.led_prev: RGB
+              key.led_next: RGB
+            top:
+              key.led_prev: RGB
+              key.led_next: RGB
+            num:
+              key.led_prev: RGB
+              key.led_next: RGB
+      rows:
+        bottom:
+            row_net: row1
+        home:
+            row_net: row2
+        top:
+            row_net: row3
+        num:
+            row_net: row4
+    thumbs:
+      anchor:
+        ref: matrix_outer_bottom
+        shift: [modoffsetx, modoffsety]
+      mirror: &mirror
+        ref: matrix_inner_bottom
+        shift: [0, -ky]
+        distance: 6kx
+      key:
+        spread: kx
+        padding: ky
+        autobind: 0
+        resist: true
+        width: kx
+        height: ky
+        origin: [-0.5kx, -0.5ky]
+      columns:
+        ctrl:
+          key:
+            column_net: col1
+          rows.thumbs.key.led_prev: RGB
+          rows.thumbs.key.led_next: RGB
+        alt:
+          key:
+            stagger: 0.2ky
+            column_net: col2
+          rows.thumbs.key.led_prev: RGB
+          rows.thumbs.key.led_next: RGB
+        cmd:
+          key:
+            stagger: -0.2ky
+            column_net: col3
+          rows.thumbs.key.led_prev: RGB
+          rows.thumbs.key.led_next: RGB
+        layer:
+          key:
+            splay: -15
+            column_net: col4
+          rows.thumbs.key.led_prev: RGB
+          rows.thumbs.key.led_next: RGB
+        thumb:
+          key:
+            splay: -15
+            column_net: col5
+            width: 1.5kx
+            rotate: 90
+            shift: [0,0.25ky]
+          rows.thumbs.key.led_prev: RGB
+          rows.thumbs.key.led_next: RGB
+      rows:
+        thumbs:
+          row_net: row0
+outlines:
+  key_preview:
+    - what: rectangle
+      where: true
+      size: [kx-0.25, ky-0.25]
+    - what: rectangle
+      where: thumbs_thumb_thumbs
+      size: [1.5kx-0.25, ky-0.25]
+  keys:
+    - what: rectangle
+      where: true
+      size: [px, py]
+    - what: rectangle
+      where: thumbs_thumb_thumbs
+      size: [1.5px, py]
+  keys_num:
+    - what: rectangle
+      where: matrix_outer_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_pinky_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_ring_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_middle_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_index_num
+      size: [px, py]
+    - what: rectangle
+      where: matrix_inner_num
+      size: [px, py+4]
+  main:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_outer_num
+          shift: [0.5kx-(pad/2),0.5py]
+        - ref: matrix_pinky_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_pinky_num
+          shift: [0.5kx-(pad/2),0.5py]
+        - ref: matrix_ring_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_ring_num
+          shift: [0.5kx-(pad/2),0.5py]
+        - ref: matrix_middle_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_middle_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_index_num
+          shift: [-0.5kx+(pad/2),0.5py]
+        - ref: matrix_index_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_inner_num
+          shift: [-0.5kx+(pad/2),0.5py-(0.2ky/2)]
+        - ref: matrix_inner_num
+          shift: [0.5px,0.5py-(0.2ky/2)]
+        - ref: matrix_inner_bottom
+          shift: [0.5px,-0.5py]
+        - ref: matrix_outer_bottom
+          shift: [-0.5px,-0.5py]
+  cluster:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_clusterouter_num
+          shift: [-0.5px,0.5py]
+        - ref: matrix_clusterinner_num
+          shift: [0.5px,0.5py]
+        - ref: matrix_clusterinner_bottom
+          shift: [0.5px,-0.5py]
+        - ref: matrix_clusterouter_bottom
+          shift: [-0.5px,-0.5py]
+  bottom_left_corner:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_outer_bottom
+          shift: [-0.5px,0.5py]
+        - ref: matrix_outer_bottom
+          shift: [1px,0.5py]
+        - ref: matrix_outer_bottom
+          shift: [1px,-0.5py]
+        - ref: matrix_outer_bottom
+          shift: [-0.5px,-0.5py]
+  thumb_flat:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: thumbs_ctrl_thumbs
+          shift: [-0.5px, 0.5py]
+        - ref: thumbs_cmd_thumbs
+          shift: [0.5px, 0.5py]
+        - ref: thumbs_cmd_thumbs
+          shift: [0.5px, -0.5py]
+        - ref: thumbs_cmd_thumbs
+          shift: [-0.5px, -0.5py]
+        - ref: thumbs_alt_thumbs
+          shift: [0.5kx-(pad/2), -0.5py]
+        - ref: thumbs_alt_thumbs
+          shift: [-0.5kx+(pad/2), -0.5py]
+        - ref: thumbs_ctrl_thumbs
+          shift: [0.5px, -0.5py]
+        - ref: thumbs_ctrl_thumbs
+          shift: [-0.5px, -0.5py]
+  arcing:
+    - what: path
+      segments:
+        - type: line
+          points:
+          - ref: thumbs_thumb_thumbs
+            shift: [0.75kx+(pad/2),-0.5py]
+          - ref: thumbs_thumb_thumbs
+            shift: [0.75kx+(pad/2),0.5py]
+          - ref: thumbs_cmd_thumbs
+            shift: [0.5kx,0.5py]
+          - ref: thumbs_cmd_thumbs
+            shift: [0.5kx,-0.5py]
+        - type: arc
+          points:
+            - ref: thumbs_layer_thumbs
+              shift: [0.5px,-0.5py-0.5]
+            - ref: thumbs_thumb_thumbs
+              shift: [-0.75kx-(pad/2),-0.5py]
+  mcu:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_inner_num
+          shift: [0.5px,0.5py-(0.2ky/2)]
+        - ref: matrix_inner_num
+          shift: [0.5px+1kx+0.5,0.5py-(0.2ky/2)]
+        - ref: matrix_inner_num
+          shift: [0.5px+1kx+0.5,0.5py-(0.2ky/2)-4.75ky]
+        - ref: thumbs_thumb_thumbs
+          shift: [-0.35kx,0.5py]
+        - ref: matrix_inner_bottom
+          shift: [0.5px,-0.5py]
+  mcu_cutout:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_inner_num
+          shift: [1kx+0.5-6.25, 1.5+13]
+        - ref: matrix_inner_num
+          shift: [1kx+0.5+6.25, 1.5+13]
+        - ref: matrix_inner_num
+          shift: [1kx+0.5+6.25, 1.5-9]
+        - ref: matrix_inner_num
+          shift: [1kx+0.5-6.25, 1.5-9]
+  mouse:
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_num
+        shift: [0.5px-1, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_num
+        shift: [0.5px+3.5, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_num
+        shift: [0.5px+1.25, 0ky]
+      size: [2.5, 1.3*5]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_top
+        shift: [0.5px-1, -0.5ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_top
+        shift: [0.5px+3.5, -0.5ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_top
+        shift: [0.5px+1.25, -0.5ky]
+      size: [2.5, 1.3*5]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_bottom
+        shift: [0.5px-1, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_bottom
+        shift: [0.5px+3.5, 0ky]
+      size: [2, 15]
+    - what: rectangle
+      where:
+        ref: matrix_clusterinner_bottom
+        shift: [0.5px+1.25, 0ky]
+      size: [2.5, 1.3*5]
+      fillet: 1.1
+  usb_cutout:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_inner_bottom
+          shift: [1px+6, 0ky-6]
+        - ref: matrix_inner_bottom
+          shift: [1px+6, 0ky+6]
+        - ref: matrix_inner_bottom
+          shift: [1px-6, 0ky+6]
+        - ref: matrix_inner_bottom
+          shift: [1px-6, 0ky-6]
+  mirror_usb_cutout:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: mirror_matrix_inner_bottom
+          shift: [1px+6, 0ky-6]
+        - ref: mirror_matrix_inner_bottom
+          shift: [1px+6, 0ky+6]
+        - ref: mirror_matrix_inner_bottom
+          shift: [1px-6, 0ky+6]
+        - ref: mirror_matrix_inner_bottom
+          shift: [1px-6, 0ky-6]
+  encoder_cutout:
+    - what: rectangle
+      where: matrix_inner_home
+      adjust.shift: [1kx+(pad/4)+0.3125, 0.5ky]
+      size: [14, 14]
+      fillet: 1.5
+    - what: rectangle
+      where: mirror_matrix_inner_home
+      adjust.shift: [1kx+(pad/4)+0.3125, 0.5ky]
+      size: [14, 14]
+      fillet: 1.5
+  wedge:
+    - what: polygon
+      operation: stack
+      points:
+        - ref: matrix_inner_num
+          shift: [1.5kx+mount_space+0.5-hpad, 0.5ky-(0.2ky/2)+mount_space+hpad]
+        - ref: matrix_inner_num
+          shift: [1.5kx+mount_space+0.5-hpad, 0.5ky-(0.2ky/2)+mount_space+hpad-4.75ky+0.5]
+        - ref: thumbs_thumb_thumbs
+          shift: [+0.75kx+mount_space-hpad, -0.5ky-mount_space-hpad]
+        - ref: mirror_thumbs_thumb_thumbs
+          shift: [+0.75kx+mount_space-hpad, -0.5ky-mount_space-hpad]
+        - ref: mirror_matrix_inner_num
+          shift: [1.5kx+mount_space+0.5-hpad, 0.5ky-(0.2ky/2)+mount_space+hpad-4.75ky+0.5]
+        - ref: mirror_matrix_inner_num
+          shift: [1.5kx+mount_space+0.5-hpad, 0.5ky-(0.2ky/2)+mount_space+hpad]
+    - operation: subtract
+      name: usb_cutout
+    - operation: subtract
+      name: encoder_cutout
+    - operation: subtract
+      name: mirror_usb_cutout
+      fillet: 1.5
+  board:
+    - operation: add
+      name: main
+    - operation: add
+      name: cluster
+    - operation: add
+      name: bottom_left_corner
+    - operation: add
+      name: thumb_flat
+    - operation: add
+      name: arcing
+    - operation: add
+      name: mcu
+    - operation: subtract
+      name: mcu_cutout
+    - operation: add
+      name: mouse
+    - operation: subtract
+      name: wedge
+      fillet: 1.5
+  preview:
+    - operation: add
+      name: board
+    - operation: subtract
+      name: key_preview
+pcbs:
+  ash-twin-wedge:
+    outlines:
+      main:
+        outline:
+          wedge
+    template: kicad8 # Include KiCAD 8 template to use Ceoloide footprints.
+    footprints:
+      left_th:
+        what: th
+        where: matrix_inner_bottom
+        adjust.shift: [1px-2.5, 0ky+0.75ky]
+        params:
+          A: VCC
+          B: GND
+          C: TX
+          D: RX
+      right_th:
+        what: th
+        where: mirror_matrix_inner_bottom
+        adjust.shift: [1px-2.5, 0ky+0.75ky]
+        params:
+          A: VCC
+          B: GND
+          C: TX
+          D: RX
+      mount_thumb_right:
+        what: mounting_hole_plated
+        where: thumbs_thumb_thumbs
+        adjust.shift: [+0.75kx+mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mount_top_right:
+        what: mounting_hole_plated
+        where: matrix_inner_num
+        adjust.shift: [1.5kx+mount_space+0.5, 0.5ky-(0.2ky/2)+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mirror_mount_thumb_right:
+        what: mounting_hole_plated
+        where: mirror_thumbs_thumb_thumbs
+        adjust.shift: [+0.75kx+mount_space, -0.5ky-mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
+      mirror_mount_top_right:
+        what: mounting_hole_plated
+        where: mirror_matrix_inner_num
+        adjust.shift: [1.5kx+mount_space+0.5, 0.5ky-(0.2ky/2)+mount_space]
+        params:
+          outline: mount_outline
+          drill: mount_drill
